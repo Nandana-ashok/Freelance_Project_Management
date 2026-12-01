@@ -1,0 +1,185 @@
+#users registration
+
+###
+POST http://127.0.0.1:8000/register/ 
+Content-Type: application/json
+
+{
+    "username" : "ann",
+    "email":"ann@gmail.com",
+    "password":"ann@123"
+}
+
+###
+GET http://127.0.0.1:8000/users/ 
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MTA0Mzc2LCJpYXQiOjE3OTYxMDQwNzYsImp0aSI6IjFhZGNlNTg0ZTg4MjQyYTRiOGU1OWQ1OWU0YWQ2OTU0IiwidXNlcl9pZCI6IjYifQ.8MGZyYeCvO3CuJ4KTrDdjWMNSyZoik06qrWLE6Ik9ts
+
+###
+DELETE http://127.0.0.1:8000/users/2/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc1MzkzLCJpYXQiOjE3OTU5NzUwOTQsImp0aSI6Ijk1OWJlM2M5NzVjNDQxYTZhZmE3YjQ3ODUzYTVjYzM1IiwidXNlcl9pZCI6IjcifQ.u-LSFgMxn6PIDLi7uz71WCyw4qC9-LB50AqrgcVJ0e8
+
+###
+GET http://127.0.0.1:8000/requests/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NzU5MTMyLCJpYXQiOjE3OTU3NTg4MzIsImp0aSI6Ijg2NTgwMDkyZWJhYTQ0NzQ4NzUyNjY4ZTUyMmIzYzU0IiwidXNlcl9pZCI6IjYifQ.Xs9wJgZrzaQ9FefZBmRVgJ0COpC4CgIePJbjKu5adU4
+
+#requests
+
+###
+POST http://127.0.0.1:8000/requests/ 
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc4MzUzLCJpYXQiOjE3OTU5NzgwNTMsImp0aSI6Ijk3YzFiZTUzODE5MTRkNjg4ODEwYzVlNWRlYTA4OWIzIiwidXNlcl9pZCI6IjcifQ.VnUZ6K3Ss-nwgKPpCu3WADsrhTyA1idFwqwipRkLaKw
+
+{
+    "title": "Freelance Project Management System",
+    "description": "A web application to manage freelance software projects.",
+    "requirements": "User registration, client project requests, project approval, team management, task tracking and project status updates.",
+    "budget": "50000.00",
+    "expected_start_date": "2026-12-10",
+    "expected_end_date": "2027-02-10",
+    "technologies_required": "Python, Django, DRF, MySQL",
+    "reference_url": "https://github.com/example/project"
+}
+
+###
+GET http://127.0.0.1:8000/requests/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc4Mjk5LCJpYXQiOjE3OTU5Nzc5OTksImp0aSI6Ijk5MDY3ZDExYzA2NzRhNDBhNWQ1NTljNGU4YjE5NjZlIiwidXNlcl9pZCI6IjYifQ.VzBenbdB9mKKZqj6csj-0o8IFTabNsfax7Y7ZR2c7oY
+
+
+#status updation
+###
+PATCH  http://127.0.0.1:8000/requests/2/status/
+Content-Type:  application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1Nzk3MDQ4LCJpYXQiOjE3OTU3OTY3NDgsImp0aSI6IjcyZGNjMGRjNGFjYTQ1YjA5MTM4ZjQ1NDZmMmIwNzVhIiwidXNlcl9pZCI6IjYifQ.NMi_d4H6ZOPti-Tautggyms8iDh61C1d4eJr6UUIBp4
+
+{
+    "status" : "accepted"
+}
+
+#status cancellation
+###
+PATCH  http://127.0.0.1:8000/requests/1/cancel/
+Content-Type:  application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1OTc4MzUzLCJpYXQiOjE3OTU5NzgwNTMsImp0aSI6Ijk3YzFiZTUzODE5MTRkNjg4ODEwYzVlNWRlYTA4OWIzIiwidXNlcl9pZCI6IjcifQ.VnUZ6K3Ss-nwgKPpCu3WADsrhTyA1idFwqwipRkLaKw
+
+
+
+# projects
+
+###
+GET http://127.0.0.1:8000/projects/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MTA0NDU2LCJpYXQiOjE3OTYxMDQxNTYsImp0aSI6ImI5NjU5MGY3NWY0ODRiZjZhYmMzMjE1MDFiNjk2OTRjIiwidXNlcl9pZCI6IjMifQ.2jGq9a5E1AT8T-CpIGdTt7A4hL6JycvTwbHYkMdVKMU
+
+
+###
+GET http://127.0.0.1:8000/projects/5/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1Nzk3NDcxLCJpYXQiOjE3OTU3OTcxNzEsImp0aSI6IjQ0MmRjOTdjZWZjMTQyN2Q5MmFmZGE4ODE5ZTdhMzBiIiwidXNlcl9pZCI6IjYifQ.Gf-QcSQTNqSqlIb0f1qxp8xM3MMR3SkGNJ5VwDq1zJs
+
+
+###
+PUT http://127.0.0.1:8000/projects/2/ 
+Content-Type: application/json
+Authorization: Bearer 
+
+{
+    "title" : "EduConnect",
+    "description" : "Student management system",
+    "client" : 3,
+    "budget" : 20000,
+    "start_date" : "2026-10-20",
+    "end_date" : "2026-01-25"
+}
+
+
+###
+DELETE http://127.0.0.1:8000/projects/3/
+Authorization: Bearer 
+
+
+#adding and viewing members
+
+###
+GET http://127.0.0.1:8000/projects/6/members/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MTAyMjg4LCJpYXQiOjE3OTYxMDE5ODgsImp0aSI6ImYwNjE0NzA4NDNhMDQyMzc4MWVlZDRhZDg3ZTVjNTM0IiwidXNlcl9pZCI6IjcifQ.j4nEuG2cAfrBvq0bKTDuUyR_V2_ciWPZIiKAFcXQSd4
+
+
+###
+POST http://127.0.0.1:8000/projects/6/members/ 
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MTAxNDEwLCJpYXQiOjE3OTYxMDExMTAsImp0aSI6ImE2N2RiZjJkODU4YjQ3Mzc5MDMyZDFkNzcxYTY5NmY5IiwidXNlcl9pZCI6IjYifQ.G-evCn8-FUJp1r-hqRtGxEE86bzTXagwRiEBk0gJWy8
+
+{
+    "username":"abin"
+}
+
+###
+DELETE http://127.0.0.1:8000/projects/1/members/2/
+Authorization: Bearer 
+
+
+#jwt login , refresh token , logout
+###
+POST http://127.0.0.1:8000/jwt_login/ 
+Content-Type: application/json 
+
+{
+    "username" : "nandana" ,
+    "password" : "n@123"
+}
+
+
+#task 
+
+###
+GET http://127.0.0.1:8000/projects/tasks/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MTA0NTE5LCJpYXQiOjE3OTYxMDQyMTksImp0aSI6Ijk3NGY2ZDE2YjMwOTRhYjU5YjczYTRiZGFkOTY1ZTk1IiwidXNlcl9pZCI6IjYifQ.AgzMa7BkVX4GLlPrqdoSfCj1n9RdVHEfZYjLIPzqGWg
+
+
+###
+POST http://127.0.0.1:8000/projects/tasks/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MTAxNzI1LCJpYXQiOjE3OTYxMDE0MjUsImp0aSI6IjEwYjcyODQwZDFiMjRkZjk4MDA4ZjAxYjJlNjgxYTU5IiwidXNlcl9pZCI6IjYifQ.zDq_2pgwUs3YRrGJHQq4udf4yZD4gmya049Vr3bn6W4
+
+{
+    
+    "project": 6,
+    "title": "Create Login API",
+    "description": "Implement JWT authentication",
+    "assigned_to": 7,
+    "due_date": "2026-12-10"
+}
+
+###
+GET http://127.0.0.1:8000/projects/tasks/1/
+Accept:  application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MTAyMDU3LCJpYXQiOjE3OTYxMDE3NTcsImp0aSI6ImQxZGU2NDg3NDFkZjRiZDE4YWZhMTVkYmNjYzcyZjgwIiwidXNlcl9pZCI6IjYifQ.T4chPedDNz1euZFXoRjSFApuw-Ei0T2lRY6BUaZ07nU
+
+
+###
+PATCH http://127.0.0.1:8000/projects/tasks/1/
+Content-Type:   application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MTA1NjE4LCJpYXQiOjE3OTYxMDUzMTgsImp0aSI6IjVlYTc5Y2RhMTcyZjRhYTliNTY4ZWZlY2VhYzY4ZWY3IiwidXNlcl9pZCI6IjYifQ.z92puW7A1Ib2Kd2-5spngudgv858W1lmgq3ELC9zdvI
+
+{
+    "title" : "Create JWT Logout API"
+}
+
+###
+DELETE http://127.0.0.1:8000/projects/tasks/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MTAyNTY3LCJpYXQiOjE3OTYxMDIyNjcsImp0aSI6IjlkMTJjMjM1ZjczNzQ3NjRhNmM0MzU1YWVjMWJjYWFlIiwidXNlcl9pZCI6IjcifQ.v0gLBO_kxuBmqImAdSzKVwQIE6r0D9kJDkgT87o6x5Q
+
+
+###
+PATCH http://127.0.0.1:8000/projects/tasks/1/status/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MTAyMjg4LCJpYXQiOjE3OTYxMDE5ODgsImp0aSI6ImYwNjE0NzA4NDNhMDQyMzc4MWVlZDRhZDg3ZTVjNTM0IiwidXNlcl9pZCI6IjcifQ.j4nEuG2cAfrBvq0bKTDuUyR_V2_ciWPZIiKAFcXQSd4
+
+{
+    "status": "in_progress"
+}
